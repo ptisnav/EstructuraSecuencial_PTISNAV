@@ -9,7 +9,7 @@ try:
         nota=mediaparcial*0.55+exfinal*0.3+trabajo*0.15
         print("El nota es: ",round(nota,3))
     else:
-        ValueError
+        raise ValueError
 except ValueError:
     print("Ingrese un valores válidos")
 
