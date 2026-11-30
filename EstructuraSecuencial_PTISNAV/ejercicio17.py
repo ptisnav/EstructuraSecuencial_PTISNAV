@@ -4,11 +4,11 @@ try:
     MM=int(input("Ingrese los minutos de salida: "))
     SS=int(input("Ingrese los segundos de salida: "))
     T =int(input("Ingrese el tiempo de viaje en segundos: "))
-    if HH and SS and MM and T >0:
+    if HH >= 0 and SS >= 0 and MM >= 0 and T >= 0:
         salida=HH*3600+MM*60+SS
         llegada= T+salida
-        horallegada= llegada//3600
-        minllegada= llegada%3600
+        horallegada = (llegada // 3600) % 24
+        minllegada = (llegada % 3600) // 60
         segllegada= llegada%60
         print("La hora de llegada es a las ", horallegada,"horas, ", minllegada,"minutos y", segllegada, "segundos.")
     else:
