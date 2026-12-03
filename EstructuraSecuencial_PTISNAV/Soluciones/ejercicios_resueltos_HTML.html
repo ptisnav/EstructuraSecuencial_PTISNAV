@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ejercicios resueltos de estructura secuencial en Python.">
+<title>Ejercicios de Estructura Secuencial</title>
+<style>
+:root{--bg:#f3f6fb;--ink:#172033;--muted:#667085;--primary:#5b5ce2;--line:#e6eaf2;--code:#111827;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+.hero{background:radial-gradient(circle at 85% 20%,#7778f5 0,transparent 28%),linear-gradient(135deg,#171b3b,#30336e 65%,#4c4fc1);color:white;padding:64px 24px 58px}
+.hero-inner{max-width:980px;margin:auto}
+.kicker{font-size:.76rem;letter-spacing:.18em;font-weight:800;color:#c7c9ff}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.08;letter-spacing:-.045em;max-width:760px;margin:16px 0 20px}
+.subtitle{color:#e0e2ff;font-size:1.05rem;margin:0 0 28px}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta span{border:1px solid #ffffff35;background:#ffffff12;border-radius:999px;padding:8px 14px;font-size:.9rem}
+.wrap{max-width:980px;margin:0 auto;padding:32px 22px 70px}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 22px}
+.intro p{color:var(--muted);margin:0}
+.count{white-space:nowrap;background:#e8e9ff;color:#4244b8;border-radius:999px;padding:8px 13px;font-size:.85rem;font-weight:750}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+nav a{text-decoration:none;color:#4547b9;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:.85rem;font-weight:700;transition:.2s}
+nav a:hover{background:#ececff;border-color:#c8c9ff}
+.exercise{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;margin:0 0 20px;box-shadow:0 8px 26px #1c2b4a0a;scroll-margin-top:18px}
+.exercise-top{display:flex;align-items:center;gap:12px}
+.number{width:42px;height:42px;display:grid;place-items:center;background:#eeeeff;color:#4d4fc5;border-radius:13px;font-weight:850;font-size:1.05rem}
+.tag,.eyebrow{font-size:.7rem;letter-spacing:.13em;font-weight:850;color:#7779a1}
+h2{font-size:1.35rem;letter-spacing:-.02em;margin:14px 0 18px}
+.statement{background:#f7f8fc;border:1px solid #edf0f6;border-radius:13px;padding:15px 17px;margin-bottom:18px}
+.statement p{margin:6px 0 0;color:#3e485b}
+.solution-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 9px}
+.copy{border:1px solid #dfe2f0;background:white;color:#4547b9;border-radius:9px;padding:7px 11px;font:inherit;font-size:.8rem;font-weight:750;cursor:pointer}
+.copy:hover{background:#f1f1ff}
+pre{margin:0;background:var(--code);color:#e5e7eb;padding:19px;border-radius:13px;overflow-x:auto;font-size:.88rem;line-height:1.65;tab-size:4}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+.note{font-size:.86rem;color:var(--muted);margin:14px 2px 0}
+.note strong{color:#4d5470}
+footer{text-align:center;color:#8a91a3;font-size:.85rem;padding:5px 20px 36px}
+@media(max-width:600px){.hero{padding:48px 21px}.wrap{padding:24px 14px 48px}.exercise{padding:19px;border-radius:16px}.intro{align-items:flex-start;flex-direction:column}pre{font-size:.8rem;padding:15px}}
+@media print{body{background:white}.hero{background:#25285b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.exercise{break-inside:avoid;box-shadow:none}nav,.copy{display:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+  <div class="kicker">PROGRAMACIÓN · PYTHON</div>
+  <h1>Ejercicios de<br>Estructura Secuencial</h1>
+  <p class="subtitle">Colección de enunciados y soluciones comentadas.</p>
+  <div class="meta"><span>Alumno · Pablo Tíscar Navarrete</span><span>Asignatura · Programación 2ºBachillerato</span></div>
+</div></header>
+<main class="wrap">
+  <div class="intro"><p>Veinte ejercicios con sus respectivos enunciados y soluciones en Python.</p><span class="count">20 ejercicios</span></div>
+  <nav aria-label="Navegación por ejercicios"><a href="#ejercicio-1">01</a><a href="#ejercicio-2">02</a><a href="#ejercicio-3">03</a><a href="#ejercicio-4">04</a><a href="#ejercicio-5">05</a><a href="#ejercicio-6">06</a><a href="#ejercicio-7">07</a><a href="#ejercicio-8">08</a><a href="#ejercicio-9">09</a><a href="#ejercicio-10">10</a><a href="#ejercicio-11">11</a><a href="#ejercicio-12">12</a><a href="#ejercicio-13">13</a><a href="#ejercicio-14">14</a><a href="#ejercicio-15">15</a><a href="#ejercicio-16">16</a><a href="#ejercicio-17">17</a><a href="#ejercicio-18">18</a><a href="#ejercicio-19">19</a><a href="#ejercicio-20">20</a></nav>
+  
+    <article class="exercise" id="ejercicio-1">
+      <div class="exercise-top"><span class="number">01</span><span class="tag">EJERCICIO 1</span></div>
+      <h2>Saludo personalizado</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Escribir un programa que pregunte al usuario su nombre y luego lo salude.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    nombre = input(&quot;Ingrese el nombre: &quot;).strip()
+    if nombre.isalpha():
+        print(&quot;Hola&quot;, nombre)
+    else:
+        raise ValueError
+except ValueError:
+    print(&quot;Ingrese una cadena válida&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se conserva la validación del código original: el nombre debe contener solo letras.</p>
+    </article>
+    <article class="exercise" id="ejercicio-2">
+      <div class="exercise-top"><span class="number">02</span><span class="tag">EJERCICIO 2</span></div>
+      <h2>Área y perímetro de un rectángulo</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Calcular el perímetro y el área de un rectángulo dada su base y su altura.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    base = float(input(&quot;Ingrese el valor de la base: &quot;))
+    altura = float(input(&quot;Ingrese el valor de la altura: &quot;))
+
+    if base &lt;= 0 or altura &lt;= 0:
+        raise ValueError
+
+    area = base * altura
+    perimetro = 2 * (base + altura)
+    print(&quot;El área es&quot;, area, &quot;y el perímetro es&quot;, perimetro)
+except ValueError:
+    print(&quot;Los datos introducidos no son válidos&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se comprueba que las dos dimensiones sean positivas.</p>
+    </article>
+    <article class="exercise" id="ejercicio-3">
+      <div class="exercise-top"><span class="number">03</span><span class="tag">EJERCICIO 3</span></div>
+      <h2>Teorema de Pitágoras</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Calcular la hipotenusa de un triángulo rectángulo a partir de sus dos catetos.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>import math
+
+try:
+    cateto1 = float(input(&quot;Ingrese el valor del primer cateto: &quot;))
+    cateto2 = float(input(&quot;Ingrese el valor del segundo cateto: &quot;))
+
+    if cateto1 &lt; 0 or cateto2 &lt; 0:
+        raise ValueError
+
+    hipotenusa = math.sqrt(cateto1**2 + cateto2**2)
+    print(&quot;La hipotenusa es:&quot;, round(hipotenusa, 2))
+except ValueError:
+    print(&quot;Ingrese unos valores válidos&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se añade una comprobación para evitar catetos negativos.</p>
+    </article>
+    <article class="exercise" id="ejercicio-4">
+      <div class="exercise-top"><span class="number">04</span><span class="tag">EJERCICIO 4</span></div>
+      <h2>Operaciones aritméticas</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Pedir dos números y mostrar su suma, resta, multiplicación y división.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    num1 = float(input(&quot;Ingrese el valor del primer número: &quot;))
+    num2 = float(input(&quot;Ingrese el valor del segundo número: &quot;))
+
+    suma = num1 + num2
+    resta = num1 - num2
+    multiplicacion = num1 * num2
+
+    print(&quot;La suma es:&quot;, round(suma, 2))
+    print(&quot;La resta es:&quot;, round(resta, 2))
+    print(&quot;La multiplicación es:&quot;, round(multiplicacion, 2))
+
+    if num2 == 0:
+        print(&quot;No se puede dividir entre cero&quot;)
+    else:
+        division = num1 / num2
+        print(&quot;La división es:&quot;, round(division, 2))
+except ValueError:
+    print(&quot;Introduce números válidos&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se controla el caso de división entre cero, que no quedaba cubierto en el archivo.</p>
+    </article>
+    <article class="exercise" id="ejercicio-5">
+      <div class="exercise-top"><span class="number">05</span><span class="tag">EJERCICIO 5</span></div>
+      <h2>Conversión de Fahrenheit a Celsius</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Convertir una temperatura introducida en grados Fahrenheit a grados Celsius.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    fahrenheit = float(input(&quot;Ingrese la temperatura en Fahrenheit: &quot;))
+    celsius = (fahrenheit - 32) * 5 / 9
+    print(&quot;La temperatura en Celsius es:&quot;, round(celsius, 2), &quot;ºC&quot;)
+except ValueError:
+    print(&quot;La temperatura introducida no es válida&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se aplica la fórmula Celsius = (Fahrenheit − 32) × 5 / 9.</p>
+    </article>
+    <article class="exercise" id="ejercicio-6">
+      <div class="exercise-top"><span class="number">06</span><span class="tag">EJERCICIO 6</span></div>
+      <h2>Media de tres números</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Pedir tres números y calcular su media aritmética.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    num1 = float(input(&quot;Introduzca el primer número: &quot;))
+    num2 = float(input(&quot;Introduzca el segundo número: &quot;))
+    num3 = float(input(&quot;Introduzca el tercer número: &quot;))
+
+    media = (num1 + num2 + num3) / 3
+    print(&quot;La media es:&quot;, round(media, 2))
+except ValueError:
+    print(&quot;Los valores introducidos no son válidos&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> La media se obtiene sumando los tres valores y dividiendo entre tres.</p>
+    </article>
+    <article class="exercise" id="ejercicio-7">
+      <div class="exercise-top"><span class="number">07</span><span class="tag">EJERCICIO 7</span></div>
+      <h2>Conversión de minutos a horas</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Convertir una cantidad de minutos introducida por el usuario a horas.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    minutos = float(input(&quot;Introduzca los minutos que quiera convertir: &quot;))
+
+    if minutos &lt; 0:
+        raise ValueError
+
+    horas = minutos / 60
+    print(minutos, &quot;minutos son&quot;, round(horas, 2), &quot;horas&quot;)
+except ValueError:
+    print(&quot;El valor introducido no es válido&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se rechazan cantidades negativas y se divide entre 60.</p>
+    </article>
+    <article class="exercise" id="ejercicio-8">
+      <div class="exercise-top"><span class="number">08</span><span class="tag">EJERCICIO 8</span></div>
+      <h2>Sueldo con comisiones por ventas</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Calcular el sueldo de final de mes sumando al sueldo base una comisión del 10 % sobre tres ventas.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    sueldo_base = float(input(&quot;Ingrese el sueldo base: &quot;))
+    venta1 = float(input(&quot;Importe de la venta 1: &quot;))
+    venta2 = float(input(&quot;Importe de la venta 2: &quot;))
+    venta3 = float(input(&quot;Importe de la venta 3: &quot;))
+
+    if sueldo_base &lt; 0 or venta1 &lt; 0 or venta2 &lt; 0 or venta3 &lt; 0:
+        raise ValueError
+
+    comision = (venta1 + venta2 + venta3) * 0.10
+    sueldo_final = sueldo_base + comision
+
+    print(&quot;Comisiones:&quot;, round(comision, 2), &quot;€&quot;)
+    print(&quot;Sueldo a final de mes:&quot;, round(sueldo_final, 2), &quot;€&quot;)
+except ValueError:
+    print(&quot;Los valores introducidos no son válidos&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se corrige la condición de validación para comprobar cada importe por separado.</p>
+    </article>
+    <article class="exercise" id="ejercicio-9">
+      <div class="exercise-top"><span class="number">09</span><span class="tag">EJERCICIO 9</span></div>
+      <h2>Descuento del 15 % en una compra</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Calcular el importe final de una compra después de aplicar un descuento del 15 %.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    compra = float(input(&quot;Ingrese el valor de la compra: &quot;))
+
+    if compra &lt; 0:
+        raise ValueError
+
+    pago = compra - (compra * 0.15)
+    print(&quot;El valor final de la compra es:&quot;, round(pago, 2), &quot;€&quot;)
+except ValueError:
+    print(&quot;El valor de la compra no es válido&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> El archivo calculaba el importe descontado, pero mostraba por error el precio original. Aquí se imprime el importe final.</p>
+    </article>
+    <article class="exercise" id="ejercicio-10">
+      <div class="exercise-top"><span class="number">10</span><span class="tag">EJERCICIO 10</span></div>
+      <h2>Cálculo de la nota final</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Calcular la nota final a partir de tres exámenes parciales, un examen final y un trabajo. Los parciales cuentan un 55 %, el examen final un 30 % y el trabajo un 15 %.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    parcial1 = float(input(&quot;Nota del primer examen parcial: &quot;))
+    parcial2 = float(input(&quot;Nota del segundo examen parcial: &quot;))
+    parcial3 = float(input(&quot;Nota del tercer examen parcial: &quot;))
+    examen_final = float(input(&quot;Nota del examen final: &quot;))
+    trabajo = float(input(&quot;Nota del trabajo: &quot;))
+
+    notas = [parcial1, parcial2, parcial3, examen_final, trabajo]
+    if any(nota &lt; 0 or nota &gt; 10 for nota in notas):
+        raise ValueError
+
+    media_parciales = (parcial1 + parcial2 + parcial3) / 3
+    nota_final = media_parciales * 0.55 + examen_final * 0.30 + trabajo * 0.15
+    print(&quot;La nota final es:&quot;, round(nota_final, 3))
+except ValueError:
+    print(&quot;Introduzca notas válidas entre 0 y 10&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se validan individualmente todas las notas en el intervalo de 0 a 10.</p>
+    </article>
+    <article class="exercise" id="ejercicio-11">
+      <div class="exercise-top"><span class="number">11</span><span class="tag">EJERCICIO 11</span></div>
+      <h2>Distancia entre dos números</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Pedir dos números enteros y calcular la distancia entre ellos.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    num1 = int(input(&quot;Ingrese un número: &quot;))
+    num2 = int(input(&quot;Ingrese otro número: &quot;))
+
+    distancia = abs(num1 - num2)
+    print(&quot;La distancia entre ambos valores es:&quot;, distancia)
+except ValueError:
+    print(&quot;Ingrese un número válido&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> La distancia entre dos valores en la recta numérica es el valor absoluto de su diferencia.</p>
+    </article>
+    <article class="exercise" id="ejercicio-12">
+      <div class="exercise-top"><span class="number">12</span><span class="tag">EJERCICIO 12</span></div>
+      <h2>Distancia entre dos puntos</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Pedir las coordenadas de dos puntos del plano y calcular la distancia que los separa.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>import math
+
+try:
+    x1 = float(input(&quot;Ingrese la coordenada x del primer punto: &quot;))
+    y1 = float(input(&quot;Ingrese la coordenada y del primer punto: &quot;))
+    x2 = float(input(&quot;Ingrese la coordenada x del segundo punto: &quot;))
+    y2 = float(input(&quot;Ingrese la coordenada y del segundo punto: &quot;))
+
+    distancia = math.dist([x1, y1], [x2, y2])
+    print(&quot;La distancia entre los puntos es:&quot;, round(distancia, 2))
+except ValueError:
+    print(&quot;Ingrese unos valores válidos&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se usa la distancia euclídea entre (x1, y1) y (x2, y2).</p>
+    </article>
+    <article class="exercise" id="ejercicio-13">
+      <div class="exercise-top"><span class="number">13</span><span class="tag">EJERCICIO 13</span></div>
+      <h2>Raíz cuadrada y raíz cúbica</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Pedir un número y mostrar su raíz cuadrada y su raíz cúbica.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>import math
+
+try:
+    numero = float(input(&quot;Ingrese un número: &quot;))
+
+    if numero &lt; 0:
+        raise ValueError
+
+    raiz_cuadrada = math.sqrt(numero)
+    raiz_cubica = numero ** (1 / 3)
+
+    print(&quot;La raíz cuadrada es:&quot;, round(raiz_cuadrada, 2))
+    print(&quot;La raíz cúbica es:&quot;, round(raiz_cubica, 2))
+except ValueError:
+    print(&quot;Introduzca un valor válido (mayor o igual que 0)&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se mantiene la restricción del archivo original: el número debe ser mayor o igual que cero.</p>
+    </article>
+    <article class="exercise" id="ejercicio-14">
+      <div class="exercise-top"><span class="number">14</span><span class="tag">EJERCICIO 14</span></div>
+      <h2>Invertir las cifras de un número de dos cifras</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Dado un número de dos cifras, diseñar un algoritmo que permita obtener el número invertido. Por ejemplo, si se introduce 23, debe mostrar 32.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    numero = int(input(&quot;Ingrese un número de dos cifras: &quot;))
+
+    if numero &lt; 10 or numero &gt; 99:
+        raise ValueError
+
+    cifra1 = numero // 10
+    cifra2 = numero % 10
+    numero_invertido = cifra2 * 10 + cifra1
+
+    print(&quot;El número con sus cifras invertidas es&quot;, numero_invertido)
+except ValueError:
+    print(&quot;Introduzca un número de dos cifras&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se comprueba que el número esté entre 10 y 99, ambos incluidos.</p>
+    </article>
+    <article class="exercise" id="ejercicio-15">
+      <div class="exercise-top"><span class="number">15</span><span class="tag">EJERCICIO 15</span></div>
+      <h2>Intercambiar los valores de dos variables</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Dadas dos variables numéricas A y B, que el usuario debe introducir, intercambiar sus valores y mostrar cuánto valen al final.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    A = int(input(&quot;Ingrese el número de la variable A: &quot;))
+    B = int(input(&quot;Ingrese el número de la variable B: &quot;))
+
+    apoyo = A
+    A = B
+    B = apoyo
+
+    print(&quot;La variable A ahora vale&quot;, A, &quot;y la variable B ahora vale&quot;, B)
+except ValueError:
+    print(&quot;Ingrese un número válido&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se utiliza una variable auxiliar para conservar temporalmente uno de los valores.</p>
+    </article>
+
+    <article class="exercise" id="ejercicio-16">
+      <div class="exercise-top"><span class="number">16</span><span class="tag">EJERCICIO 16</span></div>
+      <h2>Alcance entre dos vehículos</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Dos vehículos viajan a diferentes velocidades (v1 y v2) y están distanciados por una distancia d. El que está detrás viaja a una velocidad mayor. Se pide hacer un algoritmo para ingresar la distancia entre los dos vehículos (km) y sus respectivas velocidades (km/h) y determinar y mostrar en cuánto tiempo (minutos) alcanzará el vehículo más rápido al otro.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    v1 = float(input(&quot;Ingrese la velocidad del primer vehículo (km/h): &quot;))
+    v2 = float(input(&quot;Ingrese la velocidad del segundo vehículo (km/h): &quot;))
+    d = float(input(&quot;Ingrese la distancia entre ambos vehículos (km): &quot;))
+
+    if v1 &gt; v2 and v1 &gt; 0 and v2 &gt; 0 and d &gt;= 0:
+        tiempo = (d / (v1 - v2)) * 60
+        print(&quot;El vehículo 1 alcanzará al vehículo 2 en&quot;, round(tiempo, 2), &quot;minutos.&quot;)
+    else:
+        raise ValueError
+except ValueError:
+    print(&quot;La velocidad del primer vehículo debe ser mayor, ambas velocidades positivas y la distancia no negativa.&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se corrige el nombre de la variable de distancia (d) y se valida que no sea negativa.</p>
+    </article>
+
+    <article class="exercise" id="ejercicio-17">
+      <div class="exercise-top"><span class="number">17</span><span class="tag">EJERCICIO 17</span></div>
+      <h2>Hora de llegada de un ciclista</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Un ciclista parte de una ciudad A a las HH horas, MM minutos y SS segundos. El tiempo de viaje hasta llegar a otra ciudad B es de T segundos. Escribir un algoritmo que determine la hora de llegada a la ciudad B.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    HH = int(input(&quot;Ingrese la hora de salida: &quot;))
+    MM = int(input(&quot;Ingrese los minutos de salida: &quot;))
+    SS = int(input(&quot;Ingrese los segundos de salida: &quot;))
+    T = int(input(&quot;Ingrese el tiempo de viaje en segundos: &quot;))
+
+    if 0 &lt;= HH &lt; 24 and 0 &lt;= MM &lt; 60 and 0 &lt;= SS &lt; 60 and T &gt;= 0:
+        salida = HH * 3600 + MM * 60 + SS
+        llegada = salida + T
+        hora_llegada = (llegada // 3600) % 24
+        min_llegada = (llegada % 3600) // 60
+        seg_llegada = llegada % 60
+        print(&quot;La hora de llegada es&quot;, hora_llegada, &quot;horas,&quot;,
+              min_llegada, &quot;minutos y&quot;, seg_llegada, &quot;segundos.&quot;)
+    else:
+        raise ValueError
+except ValueError:
+    print(&quot;Introduzca una hora, minutos, segundos y duración válidos.&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se valida el formato horario de 24 horas y se mantiene el cálculo de llegada aunque se pase a otro día.</p>
+    </article>
+
+    <article class="exercise" id="ejercicio-18">
+      <div class="exercise-top"><span class="number">18</span><span class="tag">EJERCICIO 18</span></div>
+      <h2>Mostrar las iniciales de una persona</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Pedir el nombre y los dos apellidos de una persona y mostrar las iniciales.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    nombre = input(&quot;Ingrese su nombre: &quot;).strip()
+    apellido1 = input(&quot;Ingrese su primer apellido: &quot;).strip()
+    apellido2 = input(&quot;Ingrese su segundo apellido: &quot;).strip()
+
+    if nombre.isalpha() and apellido1.isalpha() and apellido2.isalpha():
+        inicial_nombre = nombre[0].upper()
+        inicial_apellido1 = apellido1[0].upper()
+        inicial_apellido2 = apellido2[0].upper()
+        print(&quot;Sus iniciales son:&quot;, inicial_nombre, inicial_apellido1, inicial_apellido2)
+    else:
+        raise ValueError
+except ValueError:
+    print(&quot;Introduzca datos válidos (solo letras).&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se eliminan espacios sobrantes y se muestran las iniciales en mayúscula.</p>
+    </article>
+
+    <article class="exercise" id="ejercicio-19">
+      <div class="exercise-top"><span class="number">19</span><span class="tag">EJERCICIO 19</span></div>
+      <h2>Calcular la nota según las respuestas</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Escribir un algoritmo para calcular la nota final de un estudiante considerando que cada respuesta correcta suma 5 puntos, cada respuesta incorrecta resta 1 punto y cada respuesta en blanco suma 0 puntos. Imprimir el resultado obtenido por el estudiante.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    correcto = int(input(&quot;Introduzca la cantidad de respuestas correctas: &quot;))
+    incorrecto = int(input(&quot;Introduzca la cantidad de respuestas incorrectas: &quot;))
+    nulas = int(input(&quot;Introduzca la cantidad de respuestas en blanco: &quot;))
+
+    if correcto &lt; 0 or incorrecto &lt; 0 or nulas &lt; 0:
+        raise ValueError
+
+    nota_final = correcto * 5 - incorrecto
+    print(&quot;La nota final es:&quot;, nota_final)
+except ValueError:
+    print(&quot;Ingrese cantidades enteras válidas (no negativas).&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se añade una validación para impedir cantidades negativas. Las respuestas en blanco no modifican la puntuación.</p>
+    </article>
+
+    <article class="exercise" id="ejercicio-20">
+      <div class="exercise-top"><span class="number">20</span><span class="tag">EJERCICIO 20</span></div>
+      <h2>Calcular el dinero total en monedas</h2>
+      <div class="statement"><span class="eyebrow">ENUNCIADO</span><p>Diseñar un algoritmo que nos diga el dinero que tenemos (en euros y céntimos) después de pedirnos cuántas monedas tenemos de 2 €, 1 €, 50 céntimos, 20 céntimos o 10 céntimos.</p></div>
+      <div class="solution-head"><span class="eyebrow">SOLUCIÓN EN PYTHON</span><button class="copy" type="button" onclick="copyCode(this)">Copiar código</button></div>
+      <pre><code>try:
+    dos_euros = int(input(&quot;Ingrese la cantidad de monedas de dos euros: &quot;))
+    un_euro = int(input(&quot;Ingrese la cantidad de monedas de un euro: &quot;))
+    cincuenta_cent = int(input(&quot;Ingrese la cantidad de monedas de cincuenta céntimos: &quot;))
+    veinte_cent = int(input(&quot;Ingrese la cantidad de monedas de veinte céntimos: &quot;))
+    diez_cent = int(input(&quot;Ingrese la cantidad de monedas de diez céntimos: &quot;))
+
+    cantidades = [dos_euros, un_euro, cincuenta_cent, veinte_cent, diez_cent]
+    if any(cantidad &lt; 0 for cantidad in cantidades):
+        raise ValueError
+
+    total = (dos_euros * 200 + un_euro * 100 + cincuenta_cent * 50
+             + veinte_cent * 20 + diez_cent * 10)
+    euros = total // 100
+    centimos = total % 100
+
+    print(&quot;El valor total es:&quot;, euros, &quot;€ y&quot;, centimos, &quot;céntimos.&quot;)
+except ValueError:
+    print(&quot;Ingrese cantidades enteras válidas (no negativas).&quot;)</code></pre>
+      <p class="note"><strong>Nota:</strong> Se convierte el valor de todas las monedas a céntimos para sumar números enteros. Después, la división entera y el resto permiten separar euros y céntimos. Se comprueba que las cantidades introducidas no sean negativas.</p>
+    </article>
+</main>
+<footer>Trabajo de Programación · Estructura secuencial</footer>
+<script>
+function copyCode(button) {
+  const code = button.closest('.exercise').querySelector('pre code').innerText;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(code).then(() => {
+      const old = button.textContent; button.textContent = '¡Copiado!';
+      setTimeout(() => button.textContent = old, 1400);
+    });
+  } else {
+    const area = document.createElement('textarea'); area.value = code;
+    document.body.appendChild(area); area.select(); document.execCommand('copy'); area.remove();
+    const old = button.textContent; button.textContent = '¡Copiado!';
+    setTimeout(() => button.textContent = old, 1400);
+  }
+}
+</script>
+</body></html>
